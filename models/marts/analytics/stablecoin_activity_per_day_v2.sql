@@ -1,6 +1,11 @@
 
 {{ config(tags=['stablecoin'], grants = {'+select': ['TESTER']})}}
 
+-- Modele : stablecoin_activity_per_day (version 2)
+-- Sources : ref('stg_token_transfers') -> modele base/stg_token_transfers
+--           ref('Stablecoins')         -> seed seeds/Stablecoins.csv (referentiel des stablecoins)
+-- Role    : version 2 (breaking change) qui retire les colonnes token_address et symbol par rapport a la v1
+
 select
 t.date,
 s.type,

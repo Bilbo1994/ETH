@@ -1,5 +1,9 @@
 {{ config(materialized ='table', tags =['daily'])}}
 
+-- Modele : eth_activity_per_day
+-- Source  : ref('stg_transactions_enriched') -> modele staging/analytics/stg_transactions_enriched
+-- Role    : agrege le nombre et le volume (en ETH) de transactions par jour et par categorie
+
 select
 
 date,

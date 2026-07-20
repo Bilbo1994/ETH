@@ -1,3 +1,6 @@
+# Modele : python_model
+# Source  : dbt.ref("stablecoin_activity_per_day") -> modele marts/analytics/stablecoin_activity_per_day (defaut = derniere version)
+# Role    : ajoute une colonne is_holiday indiquant si la date est un jour ferie en France
 import holidays
 def is_holiday(date_col):
     # Chez Jaffle

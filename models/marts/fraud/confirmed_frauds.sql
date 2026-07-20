@@ -1,5 +1,10 @@
 {{ config(group = 'fraud_risk', access='private') }}
 
+-- Modele : confirmed_frauds
+-- Source  : ref('stg_transactions_enriched') -> modele staging/analytics/stg_transactions_enriched
+-- Role    : filtre les transactions liees a des adresses suspectes confirmees comme frauduleuses
+--           (groupe fraud_risk, prive)
+
 select
 *
 from {{ ref('stg_transactions_enriched')}}
