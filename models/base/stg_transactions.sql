@@ -1,5 +1,9 @@
 {{ config(materialized='incremental', incremental_strategy='merge', unique_key='hash')}}
 
+-- Modele : stg_transactions
+-- Source  : source('eth', 'transactions') -> table eth.eth_schema.transactions
+-- Role    : vue de staging incrementale (merge sur "hash") des transactions brutes
+
 select
 hash,
 block_number,

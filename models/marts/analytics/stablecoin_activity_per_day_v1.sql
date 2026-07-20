@@ -1,6 +1,11 @@
 
 {{ config(tags=['stablecoin'], grants = {'+select': ['TESTER']})}}
 
+-- Modele : stablecoin_activity_per_day (version 1)
+-- Sources : ref('stg_token_transfers') -> modele base/stg_token_transfers
+--           ref('Stablecoins')         -> seed seeds/Stablecoins.csv (referentiel des stablecoins)
+-- Role    : agrege la valeur (en USD) des transferts de stablecoins par jour, token et type
+
 select
 t.date,
 t.token_address,

@@ -1,5 +1,10 @@
 {{ config(materialized='incremental', incremental_strategy='append', on_schema_change='sync_all_columns')}}
 
+-- Modele : stg_transactions_enriched
+-- Sources : ref('stg_token_transfers') -> modele base/stg_token_transfers (lui-meme depuis source eth.token_transfers)
+--           ref('stg_transactions')    -> modele base/stg_transactions (lui-meme depuis source eth.transactions)
+-- Role    : enrichit chaque transaction avec le nombre de token transfers associes et une categorie
+--           (contract_creation / token_transfer / plain_eth_transfer / other)
 
 WITH token_transfer_aggs AS (
 
